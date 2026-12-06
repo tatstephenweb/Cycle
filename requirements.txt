@@ -1,5 +1,7 @@
+Flask
+Flask-SQLAlchemy
+Flask-Login
+Flask-WTF
 psycopg2-binary
 cryptography
-Flask
-Flask-WTF
 gunicorn
