@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard | Cypher</title>
+    <meta name="csrf-token" content="{{ csrf_token() }}">
 
     <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
     <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,600,700,900&display=swap" rel="stylesheet">
@@ -196,7 +197,7 @@
                                         shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_2px_4px_rgba(0,0,0,0)]
                                         hover:from-[#4fa86f] hover:to-[#3a8858]
                                         active:translate-y-px active:shadow-[inset_0_1px_3px_rgba(0,0,0,0.3)]
-                                        transition" type="submit" type="button" id="gen-secret">Generate</button>
+                                        transition" type="button" id="gen-secret">Generate</button>
             </div>
           </div>
 
@@ -213,7 +214,7 @@
                                         shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_2px_4px_rgba(0,0,0,0)]
                                         hover:from-[#4fa86f] hover:to-[#3a8858]
                                         active:translate-y-px active:shadow-[inset_0_1px_3px_rgba(0,0,0,0.3)]
-                                        transition" type="submit" type="button" id="do-encrypt">Encrypt</button>
+                                        transition" type="button" id="do-encrypt">Encrypt</button>
               </div>
             </div>
 
@@ -227,7 +228,7 @@
                                         shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_2px_4px_rgba(0,0,0,0)]
                                         hover:from-[#4fa86f] hover:to-[#3a8858]
                                         active:translate-y-px active:shadow-[inset_0_1px_3px_rgba(0,0,0,0.3)]
-                                        transition" type="submit" type="button" id="do-decrypt">Decrypt</button>
+                                        transition" type="button" id="do-decrypt">Decrypt</button>
               </div>
             </div>
           </div>
@@ -235,6 +236,68 @@
           <p id="sandbox-msg" class="min-h-[1.5rem] text-sm" role="status" aria-live="polite"></p>
         </div>
       </div>
+    </section>
+
+    <!-- Docs -->
+    {# Reusable code-editor panel macro. Use: call code_panel with a title, put code-line divs inside #}
+    {% macro code_panel(title) %}
+    <div class="min-w-0 overflow-hidden border border-white/10 bg-[#070b0a]">
+      <!-- Title bar -->
+      <div class="flex items-center gap-3 border-b border-white/10 bg-white/5 px-5 py-3">
+        <div class="flex items-center gap-2.5">
+          <span class="h-3 w-3 rounded-full bg-[#c2414b]"></span>
+          <span class="h-3 w-3 rounded-full bg-[#c98a2b]"></span>
+          <span class="h-3 w-3 rounded-full bg-[#3f9a55]"></span>
+        </div>
+        <span class="ml-2 font-mono text-sm text-zinc-400">{{ title }}</span>
+      </div>
+      <!-- Code body -->
+      <div class="code-lines custom-scroll overflow-x-auto px-5 py-5 font-mono text-[14px] leading-relaxed text-zinc-300">
+        {{ caller() }}
+      </div>
+    </div>
+    {% endmacro %}
+
+    <section class="mb-12 border border-white/10 bg-[#0a0e0d] p-5" aria-labelledby="docs-heading">
+      <h2 id="docs-heading" class="text-2xl tracking-tight text-white">Use the API</h2>
+      <p class="mt-1 text-gray-400">Send your key in the <code class="font-mono text-[#85ff85]">Authorization</code> header. Each key allows 60 requests a minute.</p>
+
+      <div class="mt-6 grid gap-6 lg:grid-cols-2">
+        {% call code_panel('curl') %}
+        <div class="code-line"><span class="tc"># 1. Get a secret key</span></div>
+        <div class="code-line"><span class="tk">curl</span> <span class="ts">{{ base_url }}/api/v1/secret</span> <span class="tp">\</span></div>
+        <div class="code-line">  <span class="tp">-H</span> <span class="ts">"Authorization: Bearer YOUR_API_KEY"</span></div>
+        <div class="code-line"></div>
+        <div class="code-line"><span class="tc"># 2. Encrypt (expires_in is optional, in seconds)</span></div>
+        <div class="code-line"><span class="tk">curl</span> <span class="tp">-X</span> <span class="ts">POST</span> <span class="ts">{{ base_url }}/api/v1/encrypt</span> <span class="tp">\</span></div>
+        <div class="code-line">  <span class="tp">-H</span> <span class="ts">"Authorization: Bearer YOUR_API_KEY"</span> <span class="tp">-H</span> <span class="ts">"Content-Type: application/json"</span> <span class="tp">\</span></div>
+        <div class="code-line">  <span class="tp">-d</span> <span class="ts">'{"text": "Meet at 5", "secret_key": "YOUR_SECRET", "expires_in": 3600}'</span></div>
+        <div class="code-line"></div>
+        <div class="code-line"><span class="tc"># 3. Decrypt</span></div>
+        <div class="code-line"><span class="tk">curl</span> <span class="tp">-X</span> <span class="ts">POST</span> <span class="ts">{{ base_url }}/api/v1/decrypt</span> <span class="tp">\</span></div>
+        <div class="code-line">  <span class="tp">-H</span> <span class="ts">"Authorization: Bearer YOUR_API_KEY"</span> <span class="tp">-H</span> <span class="ts">"Content-Type: application/json"</span> <span class="tp">\</span></div>
+        <div class="code-line">  <span class="tp">-d</span> <span class="ts">'{"ciphertext": "THE_CIPHERTEXT", "secret_key": "YOUR_SECRET"}'</span></div>
+        {% endcall %}
+
+        {% call code_panel('python') %}
+        <div class="code-line"><span class="tk">import</span> requests</div>
+        <div class="code-line"></div>
+        <div class="code-line">BASE <span class="tp">=</span> <span class="ts">"{{ base_url }}/api/v1"</span></div>
+        <div class="code-line">HEADERS <span class="tp">=</span> <span class="tp">{</span><span class="ts">"Authorization"</span><span class="tp">:</span> <span class="ts">"Bearer YOUR_API_KEY"</span><span class="tp">}</span></div>
+        <div class="code-line"></div>
+        <div class="code-line">secret <span class="tp">=</span> requests.<span class="tk">get</span>(<span class="ts">f"{BASE}/secret"</span>, headers<span class="tp">=</span>HEADERS).<span class="tk">json</span>()[<span class="ts">"secret_key"</span>]</div>
+        <div class="code-line"></div>
+        <div class="code-line">enc <span class="tp">=</span> requests.<span class="tk">post</span>(<span class="ts">f"{BASE}/encrypt"</span>, headers<span class="tp">=</span>HEADERS,</div>
+        <div class="code-line">                    json<span class="tp">=</span>{<span class="ts">"text"</span>: <span class="ts">"Meet at 5"</span>, <span class="ts">"secret_key"</span>: secret, <span class="ts">"expires_in"</span>: <span class="ts">3600</span>})</div>
+        <div class="code-line">ciphertext <span class="tp">=</span> enc.<span class="tk">json</span>()[<span class="ts">"ciphertext"</span>]</div>
+        <div class="code-line"></div>
+        <div class="code-line">dec <span class="tp">=</span> requests.<span class="tk">post</span>(<span class="ts">f"{BASE}/decrypt"</span>, headers<span class="tp">=</span>HEADERS,</div>
+        <div class="code-line">                    json<span class="tp">=</span>{<span class="ts">"ciphertext"</span>: ciphertext, <span class="ts">"secret_key"</span>: secret})</div>
+        <div class="code-line"><span class="tk">print</span>(dec.<span class="tk">json</span>()[<span class="ts">"text"</span>])   <span class="tc"># Meet at 5</span></div>
+        {% endcall %}
+      </div>
+
+      <p class="mt-4 text-sm text-gray-400">Both the sender and the receiver need the same secret key, so your app must share it between them safely.</p>
     </section>
   </main>
 
