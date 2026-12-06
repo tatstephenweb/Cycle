@@ -5,3 +5,4 @@ Flask-WTF
 psycopg2-binary
 cryptography
 gunicorn
+python-dotenv
