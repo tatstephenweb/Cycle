@@ -1,4 +1,5 @@
-flask
-flask-sqlalchemy
 psycopg2-binary
 cryptography
+Flask
+Flask-WTF
+gunicorn
