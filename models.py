@@ -7,6 +7,12 @@ from flask_login import UserMixin
 
 db = SQLAlchemy()
 
+from dotenv import load_dotenv
+
+load_dotenv()   # loads .env when running locally; does nothing on Render/Railway
+
+DATABASE_URL = os.getenv("DATABASE_URL")
+
 
 def hash_key(raw_key):
     """Turn a raw API key into a SHA-256 hash (this is what we store)."""
@@ -14,8 +20,11 @@ def hash_key(raw_key):
 
 
 def get_connection():
+    if not DATABASE_URL:
+        print("Error: DATABASE_URL is not set")
+        return None
     try:
-        return psycopg2.connect("postgresql://postgres:TatistheGOAT@localhost:5432/bro")
+        return psycopg2.connect(DATABASE_URL, connect_timeout=10)
     except Exception as e:
         print(f"Error: {e}")
         return None
