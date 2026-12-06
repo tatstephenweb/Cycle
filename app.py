@@ -10,7 +10,7 @@ from flask import (
 )
 from flask_wtf.csrf import CSRFProtect, CSRFError
 from werkzeug.security import check_password_hash
-from models import insert_user, get_connection
+from models import create_users_table, create_api_keys_table, insert_user, get_connection
 from crypto_utils import generate_secret, encrypt_message, decrypt_message
 from dotenv import load_dotenv
 load_dotenv()  # Load environment variables from .env file
@@ -315,4 +315,6 @@ app.register_blueprint(web)
 
 
 if __name__ == "__main__":
+    create_users_table()
+    create_api_keys_table()
     app.run()
