@@ -1,1 +1,22 @@
+/* Code editor panels */
+.code-lines { counter-reset: line; }
 
+.code-line {
+  counter-increment: line;
+  white-space: pre;              /* keeps indentation and spacing */
+}
+.code-line::before {
+  content: counter(line);
+  display: inline-block;
+  width: 2.5rem;
+  padding-right: 1rem;
+  text-align: right;
+  color: #52525b;                /* zinc-600 */
+  user-select: none;
+}
+
+/* Syntax colours (same palette as your snippet) */
+.tc { color: #71717a; }          /* comments: zinc-500 */
+.tk { color: #5eead4; }          /* commands / keywords: teal-300 */
+.ts { color: #86efac; }          /* strings / values: green-300 */
+.tp { color: #a1a1aa; }          /* punctuation / flags: zinc-400 */
