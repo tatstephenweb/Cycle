@@ -10,7 +10,7 @@ from flask import (
 )
 from flask_wtf.csrf import CSRFProtect, CSRFError
 from werkzeug.security import check_password_hash
-from models import create_users_table, create_api_keys_table, insert_user, get_connection
+from models import insert_user, get_connection
 from crypto_utils import generate_secret, encrypt_message, decrypt_message
 from dotenv import load_dotenv
 load_dotenv()  # Load environment variables from .env file
@@ -62,6 +62,8 @@ def generate_api_key():
 
 @app.errorhandler(CSRFError)
 def handle_csrf_error(e):
+    if request.path.startswith('/api/'):
+        return jsonify({'error': 'Security token missing or expired. Refresh the page and try again.'}), 400
     flash("Your form expired or was invalid. Please try again.", "error")
     if 'user_id' in session:
         return redirect(url_for('dashboard'))
@@ -312,9 +314,9 @@ def revoke_key(key_id):
 
 
 app.register_blueprint(web)
+from api import init_api
+init_api(app, csrf)
 
 
 if __name__ == "__main__":
-    create_users_table()
-    create_api_keys_table()
     app.run()
