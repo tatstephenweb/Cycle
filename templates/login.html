@@ -15,14 +15,14 @@
 <body class="bg-[#000b00]">
 
     <!-- Header -->
-    <header class="">
+    <header class="border-b border-white/10 bg-[#0a0e0d]">
         <nav class="flex items-center justify-between py-3 px-6 lg:px-20" aria-label="Global">
             <a href="/" class="text-white">
                 cypher
             </a>
             
             <div class="lg:flex lg:flex-1 lg:justify-end" style="color: #85ff85">
-            <a href="/login" class="inline-flex cursor-pointer items-center justify-center gap-2 px-5 py-2.5 text-sm text-white transition-all">
+            <a href="/login" class="hidden inline-flex cursor-pointer items-center justify-center gap-2 px-5 py-2.5 text-sm text-white transition-all">
                 Login
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
                 <path fill-rule="evenodd" d="M7.21 14.77a.75.75 0 01.02-1.06L11.168 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z" clip-rule="evenodd" />
@@ -41,15 +41,15 @@
             
             <div class="py-16 sm:py-16 lg:pb-40">
                 <div class="mx-auto max-w-7xl px-6 lg:px-8">
-                    <div class="mx-auto max-w-lg">
+                    <div class="mx-auto max-w-sm">
                         <h1 class="text-2xl text-white sm:text-3xl">Welcome back!</h1>
-                        <p class="text-lg text-gray-300">
+                        <p class="text-sm text-gray-300">
                           Login your account
                         </p>
 
                         {% with messages = get_flashed_messages(with_categories=true) %}
                         {% for category, message in messages %}
-                            <div class="p-3 mt-3 mb-3 rounded text-sm {{ 'bg-green-100 text-green-800' if category == 'success' else 'bg-red-100 text-red-800' }}">
+                            <div class="mt-4 mb-2 rounded-md px-3 py-2 transition {{ 'bg-white/5 text-[#85ff85]' if category == 'success' else 'bg-red-10 text-red-700' }}">
                             {{ message }}
                             </div>
                         {% endfor %}
@@ -58,12 +58,10 @@
                         <form class="mt-6" method="post">
                             <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                           <label for="email-address" class="text-white text-sm">Email</label>
-                            <input id="email-address" name="email" type="email" autocomplete="email" required class="w-full mb-5 mt-2 flex-auto rounded-md border-0 bg-white/5 px-3.5 py-2 text-white shadow-sm ring-1 ring-inset ring-white/10 focus:ring-2 focus:ring-inset focus:ring-[#459a63] sm:text-sm sm:leading-6" placeholder="Enter your email">
+                            <input id="email-address" name="email" type="email" autocomplete="email" required class="w-full mb-5 mt-2 flex-auto rounded-md border-0 bg-[#0a0e0d] px-3.5 py-2 text-white shadow-sm ring-1 ring-inset ring-white/10 focus:ring-2 focus:ring-inset focus:ring-[#459a63] sm:text-sm sm:leading-6" placeholder="Enter your email">
                             <br>
                           <label for="email-address" class="text-white text-sm">Password</label>
-                            <input id="password" name="password" type="password" required class="w-full mb-5 mt-2 flex-auto rounded-md border-0 bg-white/5 px-3.5 py-2 text-white shadow-sm ring-1 ring-inset ring-white/10 focus:ring-2 focus:ring-inset focus:ring-[#459a63] sm:text-sm sm:leading-6" placeholder="Enter your password">
-                            <br>
-                            <a href="/register" class="text-[#459a63] underline text-sm">New user? Create Account</a>
+                            <input id="password" name="password" type="password" required class="w-full mb-5 mt-2 flex-auto rounded-md border-0 bg-[#0a0e0d] px-3.5 py-2 text-white shadow-sm ring-1 ring-inset ring-white/10 focus:ring-2 focus:ring-inset focus:ring-[#459a63] sm:text-sm sm:leading-6" placeholder="Password">
                             <button type="submit"
                                 class="px-6 py-2.5 rounded-lg text-white
                                         bg-gradient-to-b from-[#459a63] to-[#337a4e]
@@ -71,9 +69,14 @@
                                         shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_2px_4px_rgba(0,0,0,0)]
                                         hover:from-[#4fa86f] hover:to-[#3a8858]
                                         active:translate-y-px active:shadow-[inset_0_1px_3px_rgba(0,0,0,0.3)]
-                                        transition float-right">
+                                        transition w-full mt-2">
                                 Login
                         </button>
+                            <br>
+                            <div class="mt-3 flex justify-evenly">
+                                 <a href="/register" class="text-[#459a63] text-sm text-center">New user? <span class="text-white">Create Account</span></a>
+                            </div>
+                           
                         </form>
 
 
