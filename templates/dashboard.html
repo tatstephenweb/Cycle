@@ -19,7 +19,9 @@
   <!-- Header -->
   <header class="border-b border-white/10 bg-[#0a0e0d]">
     <nav class="mx-auto flex max-w-6xl items-center justify-between px-6 py-3 lg:px-10" aria-label="Main">
-      <a href="{{ url_for('dashboard') }}" class="text-lg font-bold tracking-tight text-white">cypher</a>
+      <a href="{{ url_for('dashboard') }}" class="text-lg font-bold tracking-tight text-white">
+        <img src="{{ url_for('static', filename='images/logo.png') }}" class="w-[100px] md:w-[150px]">
+      </a>
 
       <div class="flex items-center gap-4 text-sm">
         {% if session.get('email') %}
